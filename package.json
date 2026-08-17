@@ -1,0 +1,42 @@
+{
+  "name": "cloud-agent-example",
+  "version": "0.1.0",
+  "description": "Experimental Cloudflare agent fleet: Pi Agent Core, a Computer per agent, and a small control plane.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "env DOCKER_HOST=\"${DOCKER_HOST:-unix://$HOME/.colima/default/docker.sock}\" vite dev",
+    "start": "env DOCKER_HOST=\"${DOCKER_HOST:-unix://$HOME/.colima/default/docker.sock}\" vite dev",
+    "build": "vite build",
+    "types": "wrangler types env.d.ts",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cloudflare/computer": "^0.2.0",
+    "@earendil-works/pi-agent-core": "^0.84.2",
+    "@earendil-works/pi-ai": "^0.84.2",
+    "@platformatic/vfs": "^0.4.0",
+    "agents": "^0.20.1",
+    "ai": "^7.0.65",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router": "^8.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.52.1",
+    "@cloudflare/vitest-pool-workers": "^0.21.3",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1",
+    "vitest": "^4.1.10",
+    "wrangler": "^4.123.0"
+  }
+}

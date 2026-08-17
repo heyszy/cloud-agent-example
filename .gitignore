@@ -1,0 +1,10 @@
+node_modules
+dist
+.wrangler
+.dev.vars
+.DS_Store
+*.tsbuildinfo
+.env
+.env.*
+env.d.ts
+.playwright-cli

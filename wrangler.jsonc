@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cloud-agent",
+  "main": "src/worker.ts",
+  "workers_dev": true,
+  "compatibility_date": "2026-08-14",
+  "compatibility_flags": ["nodejs_compat"],
+  "worker_loaders": [{ "binding": "LOADER" }],
+  "containers": [
+    {
+      "class_name": "ComputerAgent",
+      "image": "./Dockerfile",
+      "instance_type": "standard-2",
+      // Concurrent running containers, not total Agents. Stopped ones do not count.
+      "max_instances": 5,
+      "rollout_active_grace_period": 0,
+      "rollout_step_percentage": [100]
+    }
+  ],
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/agents/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "Catalog", "class_name": "Catalog" },
+      { "name": "ComputerAgent", "class_name": "ComputerAgent" }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["Catalog", "ComputerAgent"]
+    }
+  ],
+  "vars": {
+    "MODEL_API": "chat"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

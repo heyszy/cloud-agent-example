@@ -1,0 +1,12 @@
+# Copy to .dev.vars and fill in. Do not put the key in the page or commit it.
+# 复制为 .dev.vars 后填入。不要把 Key 写进页面或提交进 git。
+API_KEY=
+MODEL_BASE_URL=
+MODEL_ID=
+# MODEL_BASE_URL is the service root only. Do not append /chat/completions or /responses.
+# MODEL_BASE_URL 只填服务根，不要带 /chat/completions 或 /responses。
+# MODEL_API=chat or responses / MODEL_API=chat 或 responses
+# Example / 例如：
+# MODEL_BASE_URL=https://api.example.com/v1
+# MODEL_ID=my-model
+# MODEL_API=chat

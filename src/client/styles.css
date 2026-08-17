@@ -1,0 +1,847 @@
+:root {
+  --atmosphere: #d9e0e8;
+  --atmosphere-deep: #c5cfd9;
+  --surface: #f3f6f9;
+  --surface-2: #e7eef4;
+  --ink: #121925;
+  --muted: #5a6674;
+  --line: #c2ccd6;
+  --signal: #2f6bff;
+  --signal-soft: rgba(47, 107, 255, 0.16);
+  --sea: #1c7a72;
+  --amber: #c9842a;
+  --fault: #c4473a;
+  --well: #101820;
+  --phosphor: #8fcfb2;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow: 0 1px 0 rgba(18, 25, 37, 0.04);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--atmosphere);
+  background-image:
+    radial-gradient(880px 420px at 88% -10%, rgba(47, 107, 255, 0.13), transparent 58%),
+    linear-gradient(180deg, rgba(18, 25, 37, 0.045), transparent 220px);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--signal-soft);
+}
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0 80px;
+  min-width: 0;
+}
+
+.mast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  margin-bottom: 36px;
+  padding-bottom: 16px;
+}
+
+.filament {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent 0%, var(--line) 8%, var(--line) 92%, transparent 100%);
+}
+
+.filament::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+  opacity: 0.85;
+  animation: filament-glide 7s linear infinite;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: "Bricolage Grotesque", "Source Sans 3", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.brand-aside {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.mark {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.mark-outer,
+.mark-inner {
+  position: absolute;
+  border: 1.5px solid var(--ink);
+}
+
+.mark-outer {
+  inset: 0 3px 3px 0;
+}
+
+.mark-inner {
+  inset: 6px 0 0 6px;
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.page-head,
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.page-head > div,
+.identity {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.page-head h2,
+.identity h2 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Source Sans 3", sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lede {
+  margin: 10px 0 0;
+  max-width: min(40rem, 100%);
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+
+.hint {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.quiet-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.quiet-link:hover {
+  color: var(--signal);
+}
+
+.rack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.blade {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  padding: 14px 18px 14px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition:
+    border-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.blade.ghost {
+  min-height: 68px;
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent) 0 0 / 40% 100% no-repeat,
+    var(--surface-2);
+  animation: ghost-sheen 1.4s var(--ease-out) infinite;
+}
+
+.led {
+  width: 4px;
+  height: 36px;
+  background: var(--line);
+}
+
+.led.ready {
+  background: var(--sea);
+  box-shadow: 0 0 12px rgba(28, 122, 114, 0.45);
+}
+
+.led.provisioning {
+  background: var(--amber);
+}
+
+.led.error {
+  background: var(--fault);
+}
+
+.blade-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.blade-name {
+  overflow: hidden;
+  font-family: "Bricolage Grotesque", "Source Sans 3", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blade-time {
+  color: var(--muted);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.chip {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 48px 24px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 2px;
+  text-align: center;
+}
+
+.empty h3 {
+  margin: 8px 0 0;
+  font-family: "Bricolage Grotesque", "Source Sans 3", sans-serif;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+
+.empty p {
+  margin: 0 0 8px;
+  max-width: 28rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--surface);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn.danger {
+  background: transparent;
+  border-color: var(--fault);
+  color: var(--fault);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+}
+
+.form.compose {
+  padding: 22px;
+}
+
+.form > .btn,
+.danger-zone > .btn {
+  width: max-content;
+  justify-self: start;
+}
+
+.task-panel .form {
+  max-width: none;
+}
+
+label.field,
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field.bare {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+label.field span,
+.legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 160ms var(--ease-out);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--ink);
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--surface);
+}
+
+.choice-copy small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.status {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.status.ready,
+.status.completed {
+  color: var(--sea);
+}
+
+.status.provisioning,
+.status.queued,
+.status.running {
+  color: var(--amber);
+}
+
+.status.error,
+.status.failed,
+.flash {
+  color: var(--fault);
+}
+
+.task-panel {
+  margin-bottom: 16px;
+}
+
+.task-panel textarea {
+  min-height: 88px;
+}
+
+.task-follow {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.task-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--well);
+  border-radius: 2px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--phosphor);
+}
+
+.task-log li {
+  padding: 8px 12px;
+  background: #15202b;
+}
+
+.task-log li span {
+  display: inline-block;
+  min-width: 3.2em;
+  margin-right: 8px;
+  color: rgba(143, 207, 178, 0.55);
+}
+
+.task-log li.error {
+  color: #f0b4ac;
+}
+
+.task-result {
+  margin: 0;
+}
+
+.task-error {
+  margin: 0;
+  white-space: pre-wrap;
+  background: #f8ece8;
+  border: 1px solid var(--fault);
+  color: var(--fault);
+  padding: 10px 12px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.flash {
+  margin: 0 0 16px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--atmosphere-deep);
+  box-shadow: inset 0 1px 2px rgba(18, 25, 37, 0.28);
+  flex: 0 0 auto;
+}
+
+.lamp.on {
+  background: var(--signal);
+  box-shadow:
+    0 0 0 5px var(--signal-soft),
+    0 0 16px rgba(47, 107, 255, 0.45);
+}
+
+.lamp.busy {
+  animation: lamp-pulse 1.2s var(--ease-out) infinite;
+}
+
+.lamp-label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.panel {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+}
+
+.panel h3 {
+  margin: 0 0 14px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.well {
+  background:
+    linear-gradient(180deg, rgba(47, 107, 255, 0.05), transparent 48px),
+    #eef3f7;
+}
+
+.meta {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.meta div {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 14px;
+}
+
+.meta dt {
+  color: var(--muted);
+}
+
+.meta dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.file-list button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.file-list button.active {
+  background: rgba(47, 107, 255, 0.08);
+}
+
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.crumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.crumb-sep {
+  color: var(--line);
+  padding: 0 2px;
+}
+
+.crumb button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.file-form {
+  margin-top: 16px;
+}
+
+.term {
+  margin: 12px 0 0;
+  background: var(--well);
+  color: var(--phosphor);
+  padding: 12px 14px;
+  border-radius: 2px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  min-height: 88px;
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.command-form {
+  margin-top: 16px;
+  grid-template-columns: 128px 1fr auto;
+}
+
+.danger-zone {
+  margin-top: 18px;
+}
+
+.confirm {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--fault);
+  color: var(--fault);
+}
+
+@keyframes filament-glide {
+  from {
+    transform: translateX(-40%);
+  }
+  to {
+    transform: translateX(280%);
+  }
+}
+
+@keyframes lamp-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 5px var(--signal-soft),
+      0 0 16px rgba(47, 107, 255, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(47, 107, 255, 0.08),
+      0 0 22px rgba(47, 107, 255, 0.28);
+  }
+}
+
+@keyframes ghost-sheen {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: #0b1018;
+  }
+
+  .btn.secondary:hover {
+    background: rgba(18, 25, 37, 0.05);
+  }
+
+  .btn.danger:hover {
+    background: rgba(196, 71, 58, 0.08);
+  }
+
+  .blade:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .file-list button:hover,
+  .crumb button:hover,
+  .quiet-link:hover {
+    color: var(--ink);
+  }
+
+  .file-list button:hover {
+    background: rgba(18, 25, 37, 0.04);
+  }
+}
+
+@media (max-width: 800px) {
+  .grid,
+  .command-form {
+    grid-template-columns: 1fr;
+  }
+
+  .blade {
+    grid-template-columns: 10px minmax(0, 1fr);
+  }
+
+  .chip,
+  .blade-time {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .page-head,
+  .detail-head,
+  .mast,
+  .brand-copy {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .brand,
+  .brand-copy {
+    align-items: flex-start;
+  }
+
+  .brand-copy {
+    gap: 2px;
+  }
+
+  .page-head .btn,
+  .detail-head .btn {
+    width: max-content;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filament::after,
+  .lamp.busy,
+  .blade.ghost {
+    animation: none;
+  }
+
+  .blade,
+  .btn {
+    transition: none;
+  }
+
+  .blade:hover,
+  .btn:active {
+    transform: none;
+  }
+}
